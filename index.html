@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Salario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div id="app1" class="card-custom">
+                <div class="card-header-custom">
+                    <h5 class="card-title-custom">Calculadora de Nómina</h5>
+                </div>
+                <div class="card-body-custom">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input v-model="nhoras" type="number" class="form-control" id="nhoras" placeholder="Horas Trabajadas">
+                                <label for="nhoras">Horas Trabajadas</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input v-model="vhora" type="number" class="form-control" id="vhora" placeholder="Valor por Hora">
+                                <label for="vhora">Valor por Hora</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input :value="salarioBasico" type="number" class="form-control" id="salarioBasico" placeholder="Salario Básico" readonly>
+                                <label for="salarioBasico">Salario Básico</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="section-title">Deducciones</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input v-model="salud" type="number" class="form-control" id="salud-porcentaje" placeholder="Salud %">
+                                <label for="salud-porcentaje">Salud %</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input v-model="pension" type="number" class="form-control" id="pension-porcentaje" placeholder="Pensión %">
+                                <label for="pension-porcentaje">Pensión %</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input v-model="icbf" type="number" class="form-control" id="icbf-porcentaje" placeholder="ICBF %">
+                                <label for="icbf-porcentaje">ICBF %</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input :value="dedu_salud" type="number" class="form-control" id="salud-valor" placeholder="$ Salud" readonly>
+                                <label for="salud-valor">$ Salud</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input :value="dedu_pension" type="number" class="form-control" id="pension-valor" placeholder="$ Pensión" readonly>
+                                <label for="pension-valor">$ Pensión</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <input :value="dedu_icbf" type="number" class="form-control" id="icbf-valor" placeholder="$ ICBF" readonly>
+                                <label for="icbf-valor">$ ICBF</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-12">
+                            <div class="form-floating-custom">
+                                <input :value="total_deduccion" type="number" class="form-control" id="total-deducciones" placeholder="Total Deducciones" readonly>
+                                <label for="total-deducciones"><b>$ Total Deducciones</b></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="section-title">Aportes</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-floating-custom">
+                                <input v-model="prestamo" type="number" class="form-control" id="prestamo" placeholder="Préstamo">
+                                <label for="prestamo">$ Préstamo</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating-custom">
+                                <input v-model="primas" type="number" class="form-control" id="primas" placeholder="Primas">
+                                <label for="primas">$ Primas</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="form-floating-custom">
+                                <input v-model="bonificacion" type="number" class="form-control" id="bonificacion-porcentaje" placeholder="Bonificación %">
+                                <label for="bonificacion-porcentaje">Bonificación %</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating-custom">
+                                <input :value="sum_bonificacion" type="number" class="form-control" id="bonificacion-valor" placeholder="Bonificación" readonly>
+                                <label for="bonificacion-valor">$ Bonificación</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-12">
+                            <div class="form-floating-custom">
+                                <input :value="total_aportes" type="number" class="form-control" id="total-aportes" placeholder="Total Aportes" readonly>
+                                <label for="total-aportes"><b>$ Total Aportes</b></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="final-title">TOTAL A PAGAR</h6>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <div class="form-floating-custom">
+                                <input :value="total_pago" type="number" class="form-control final-input" id="total-pago" placeholder="Total a Pagar" readonly>
+                                <label for="total-pago"><b>$ Total a Pagar</b></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="codigo.js"></script>
+</body>
+</html>

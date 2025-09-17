@@ -1,0 +1,89 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.card-custom {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: none;
+    overflow: hidden;
+}
+
+.card-header-custom {
+    background-color: #007bff;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.card-title-custom {
+    margin: 0;
+    font-weight: 600;
+}
+
+.card-body-custom {
+    padding: 30px;
+}
+
+.form-floating-custom {
+    margin-bottom: 15px;
+}
+
+.form-floating-custom .form-control {
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-floating-custom .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.form-floating-custom label {
+    color: #6c757d;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #007bff;
+    text-transform: uppercase;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.final-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #28a745;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.final-input {
+    font-size: 1.2rem !important;
+    font-weight: bold;
+    text-align: center;
+    color: #28a745 !important;
+    background-color: #e9f5ed !important;
+}
